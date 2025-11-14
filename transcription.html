@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Transcription Result - SpeechStar 2.0</title>
+  <style>
+    body { font-family: Arial; padding: 20px; }
+    h1 { text-align:center; }
+    #result { margin-top:20px; white-space: pre-wrap; }
+  </style>
+</head>
+<body>
+  <h1>Transcription Result</h1>
+  <div id="result">Loading transcription...</div>
+
+  <script>
+    async function fetchTranscription() {
+      const audioUrl = localStorage.getItem("audioUrl");
+      if (!audioUrl) {
+        document.getElementById("result").innerText = "No audio URL found.";
+        return;
+      }
+
+      try {
+        const response = await fetch("/api/transcribe", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ audioUrl })
+        });
+        const data = await response.json();
+        if (data.transcription) {
+          document.getElementById("result").innerText = data.transcription;
+        } else {
+          document.getElementById("result").innerText = data.error || "Transcription failed.";
+        }
+      } catch (err) {
+        document.getElementById("result").innerText = "Error fetching transcription.";
+        console.error(err);
+      }
+    }
+
+    fetchTranscription();
+  </script>
+</body>
+</html>

@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>SpeechStar 2.0</title>
+  <style>
+    body { font-family: Arial; text-align:center; margin-top:50px; }
+    input, button { padding:10px; margin:10px; width:300px; }
+  </style>
+</head>
+<body>
+  <h1>SpeechStar 2.0</h1>
+  <p>Paste a direct audio link (.mp3, .wav, .m4a):</p>
+  <input type="text" id="audioUrl" placeholder="https://example.com/audio.mp3" />
+  <br>
+  <button id="transcribeBtn">Transcribe</button>
+
+  <script>
+    const transcribeBtn = document.getElementById("transcribeBtn");
+    transcribeBtn.onclick = () => {
+      const audioUrl = document.getElementById("audioUrl").value.trim();
+      if (!audioUrl) return alert("Please enter an audio URL");
+      localStorage.setItem("audioUrl", audioUrl);
+      window.location.href = "/transcription.html";
+    };
+  </script>
+</body>
+</html>
